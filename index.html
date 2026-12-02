@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irriveo — Growing Green, Saving Blue</title>
+<meta name="theme-color" content="#245C3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="icons/icon.svg" alt="" width="46" height="46">
+    <div><strong class="name">Irriveo</strong><small class="tagline">Growing Green, Saving Blue</small></div>
+  </div>
+  <div class="top-actions">
+    <span class="conn" id="conn" data-s="loading"><i></i><span id="connText"></span></span>
+    <div class="seg" role="group" aria-label="Language / भाषा">
+      <button type="button" data-lang="hi" aria-pressed="true">हिन्दी</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+    <button type="button" class="icon-btn" id="helpBtn" aria-expanded="false" aria-controls="help" data-i18n-aria="help">?</button>
+  </div>
+</header>
+<section id="help" class="help" hidden><p data-i18n="helpText"></p></section>
+
+<main id="main">
+  <section class="intro"><h1 data-i18n="appTitle"></h1><p data-i18n="subtitle"></p></section>
+
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <section class="statusbar">
+    <div>
+      <div><span data-i18n="updated"></span>: <time id="updatedAt">—</time> <span id="ageText" class="age"></span></div>
+      <div class="src" id="srcText"></div>
+    </div>
+    <button type="button" class="btn ghost" id="refreshBtn"></button>
+  </section>
+
+  <h2 class="sec" data-i18n="secFields"></h2>
+  <p class="explain" data-i18n="rawNote"></p><p class="explain" id="thrNote"></p>
+  <div id="fieldsGrid" class="grid2"></div>
+
+  <h2 class="sec" data-i18n="secEnv"></h2>
+  <div id="envGrid" class="grid2"></div>
+
+  <section class="canal-sec" aria-labelledby="canalH">
+    <h2 class="sec" id="canalH" data-i18n="secCanal"></h2>
+    <div id="canalGrid" class="grid2"></div>
+  </section>
+
+  <section class="card schem" aria-labelledby="schemH">
+    <h2 id="schemH" data-i18n="secLayout"></h2>
+    <svg viewBox="0 0 360 236" role="img" aria-labelledby="schemH schemD">
+      <desc id="schemD" data-i18n="layoutDesc"></desc>
+      <rect class="s-canal" x="10" y="8" width="340" height="52" rx="10"/>
+      <text class="s-t s-b" x="180" y="28" text-anchor="middle" data-i18n="schCanal"></text>
+      <circle class="s-live" cx="110" cy="45" r="6"/><text class="s-t" x="122" y="49" data-i18n="schLevel"></text>
+      <circle class="s-live" cx="226" cy="45" r="6"/><text class="s-t" x="238" y="49" data-i18n="schFlow"></text>
+      <path class="s-arrow" d="M85 60v58M275 60v58"/><path class="s-head" d="M79 112l6 8 6-8M269 112l6 8 6-8"/>
+      <rect class="s-field" x="10" y="122" width="150" height="62" rx="10"/><rect class="s-field" x="200" y="122" width="150" height="62" rx="10"/>
+      <text class="s-t s-b" x="85" y="142" text-anchor="middle" data-i18n="schField1"></text>
+      <text class="s-t s-b" x="275" y="142" text-anchor="middle" data-i18n="schField2"></text>
+      <circle class="s-live" cx="55" cy="165" r="6"/><circle class="s-live" cx="115" cy="165" r="6"/>
+      <circle class="s-live" cx="245" cy="165" r="6"/><circle class="s-live" cx="305" cy="165" r="6"/>
+      <text class="s-t" x="55" y="179" text-anchor="middle" dy="-16">1A</text><text class="s-t" x="115" y="179" text-anchor="middle" dy="-16">1B</text>
+      <text class="s-t" x="245" y="179" text-anchor="middle" dy="-16">2A</text><text class="s-t" x="305" y="179" text-anchor="middle" dy="-16">2B</text>
+      <rect class="s-env" x="60" y="198" width="240" height="30" rx="8"/>
+      <text class="s-t" x="180" y="217" text-anchor="middle" data-i18n="schEnv"></text>
+    </svg>
+    <p class="explain" data-i18n="layoutNote"></p>
+  </section>
+
+  <section class="card voice" aria-labelledby="voiceTitle">
+    <h2 id="voiceTitle" data-i18n="voiceTitle"></h2>
+    <div class="voice-row">
+      <button type="button" class="mic" id="micBtn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="askVoice"></span></button>
+      <button type="button" class="btn" id="speakBtn" aria-pressed="false"><span id="speakIcon" aria-hidden="true">🔊</span> <span id="speakLabel" data-i18n="listen"></span></button>
+    </div>
+    <div class="chips" role="group" aria-label="Questions">
+      <button type="button" class="chip" data-q="field1" data-i18n="qField1"></button>
+      <button type="button" class="chip" data-q="field2" data-i18n="qField2"></button>
+      <button type="button" class="chip" data-q="env" data-i18n="qEnv"></button>
+      <button type="button" class="chip" data-q="canal" data-i18n="qCanal"></button>
+    </div>
+    <p class="answer" id="answer" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <strong>Irriveo</strong> — Growing Green, Saving Blue · SYNERGY 2026
+  <p>IoT-Based Smart Canal Water Distribution and Automated Gate Control System</p>
+  <p data-i18n="footNote"></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
